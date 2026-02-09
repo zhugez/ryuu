@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ libopus-dev libsodium-dev zlib1g-dev
+
+      - name: Install DPP
+        run: |
+          wget -q "https://github.com/brainboxdotcc/DPP/releases/download/v10.1.4/libdpp-10.1.4-linux-x64.deb" -O dpp.deb
+          sudo dpkg -i dpp.deb
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Package binary
+        run: |
+          mkdir -p release
+          cp build/ryuu release/
+          tar -czf ryuu-linux-x64.tar.gz -C release ryuu
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ryuu-linux-x64.tar.gz
+          generate_release_notes: true
