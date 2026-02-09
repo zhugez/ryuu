@@ -2,8 +2,6 @@
 
 A modular C++20 Discord bot built with [DPP](https://dpp.dev/) (D++ library). 38 slash commands across 4 categories — utility, moderation, fun, and developer tools.
 
-Built for the **Sentra Labs** dev community server.
-
 ## Features
 
 ### Utility (8 commands)
